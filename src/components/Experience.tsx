@@ -6,6 +6,17 @@ import { motion, useInView } from 'framer-motion'
 const experiences = [
   {
     period: '2024 – Present',
+    role: 'Software Engineer',
+    company: 'Global Info-Tech Systems Ltd.',
+    type: 'Full-time',
+    description: 'Working as a Software Engineer delivering full-stack solutions for enterprise clients. Designing and developing scalable backend services, REST APIs, and modern frontend interfaces while collaborating with cross-functional teams on high-impact software products.',
+    tags: ['Node.js', 'React', 'PostgreSQL', 'TypeScript', 'REST API'],
+    color: '#00ff88',
+    icon: '🏢',
+    current: true,
+  },
+  {
+    period: '2024 – Present',
     role: 'Founder & Lead Engineer',
     company: 'SOLIDY.IO',
     type: 'Startup',
@@ -17,10 +28,10 @@ const experiences = [
   },
   {
     period: '2023 – Present',
-    role: 'Co-Founder & CTO',
+    role: 'Founder & CTO',
     company: 'PiRhoTech',
     type: 'Startup',
-    description: 'Co-founded PiRhoTech, a technology venture focused on building innovative software products. Leading technical decisions, architecture design, and engineering culture from the ground up.',
+    description: 'Founded PiRhoTech, a technology venture focused on building innovative software products. Driving the full technical vision — from architecture design and engineering culture to product strategy and team leadership.',
     tags: ['Next.js', 'TypeScript', 'MongoDB', 'AWS', 'Microservices'],
     color: '#00d4ff',
     icon: '⚡',
@@ -31,21 +42,10 @@ const experiences = [
     role: 'Full-Stack Developer',
     company: 'Freelance & Contract',
     type: 'Contract',
-    description: 'Delivered multiple full-stack web applications for clients across different industries. Built RESTful APIs, designed database schemas, and implemented responsive frontend interfaces with React and Next.js.',
+    description: 'Delivered multiple full-stack web applications for clients across different industries. Built RESTful APIs, designed database schemas, implemented responsive frontend interfaces with React and Next.js, and managed projects end-to-end.',
     tags: ['React', 'Node.js', 'Express', 'MySQL', 'REST API'],
     color: '#ff9f43',
     icon: '💼',
-    current: false,
-  },
-  {
-    period: '2021 – 2022',
-    role: 'Junior Web Developer',
-    company: 'Agency Work',
-    type: 'Full-time',
-    description: 'Started my professional journey building web applications and landing pages. Gained hands-on experience with frontend technologies, WordPress, and PHP-based systems.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'PHP', 'WordPress'],
-    color: '#00ff88',
-    icon: '🌱',
     current: false,
   },
 ]
@@ -68,7 +68,7 @@ export default function Experience() {
             Experience &amp; <span className="gradient-text">Timeline</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', maxWidth: '500px', lineHeight: 1.7 }}>
-            From junior developer to startup founder — a journey of continuous learning, building, and leading.
+            From freelance builder to startup founder and full-time engineer — a journey driven by curiosity, code, and vision.
           </p>
         </motion.div>
 
@@ -93,7 +93,7 @@ export default function Experience() {
 
           {experiences.map((exp, i) => (
             <motion.div
-              key={exp.company}
+              key={exp.company + exp.role}
               initial={{ opacity: 0, x: -30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 + i * 0.15 }}
@@ -181,7 +181,7 @@ export default function Experience() {
                     </div>
                     <div style={{ fontSize: '0.9rem', color: exp.color, fontWeight: 600 }}>{exp.company}</div>
                   </div>
-                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                     <span style={{
                       padding: '4px 12px',
                       background: `${exp.color}15`,
