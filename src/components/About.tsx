@@ -1,7 +1,7 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
 
 function StatCard({ value, label, icon }: { value: string; label: string; icon: string }) {
   const ref = useRef(null)
@@ -40,9 +40,31 @@ function StatCard({ value, label, icon }: { value: string; label: string; icon: 
   )
 }
 
+function FamilyMember({ icon, name, relation, note }: { icon: string; name: string; relation: string; note?: string }) {
+  return (
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: '12px',
+      padding: '12px 14px',
+      background: 'rgba(108, 99, 255, 0.05)',
+      border: '1px solid rgba(108, 99, 255, 0.12)',
+      borderRadius: '12px',
+    }}>
+      <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{icon}</span>
+      <div>
+        <div style={{ fontWeight: 600, fontSize: '0.88rem', color: 'var(--text-primary)' }}>{name}</div>
+        <div style={{ fontSize: '0.75rem', color: 'var(--accent-primary)', fontFamily: 'var(--font-mono)', marginTop: '1px' }}>{relation}</div>
+        {note && <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)', marginTop: '2px' }}>{note}</div>}
+      </div>
+    </div>
+  )
+}
+
 export default function About() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-100px' })
+  const [expanded, setExpanded] = useState(false)
 
   const details = [
     { label: 'Location', value: 'Dhaka, Bangladesh', icon: '📍' },
@@ -110,10 +132,108 @@ export default function About() {
                 successful tech businesses and a scalable startup ecosystem. I believe technology should solve real
                 problems at real scale.
               </p>
-              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-                My father, <strong style={{ color: 'var(--text-primary)' }}>Abdul Alim Sachchu</strong>, a journalist and Chairman of
-                Daulatpur Press Club, inspired my love for communication and impact — which I channel through technology.
+
+              {/* Always-visible family teaser */}
+              <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '20px' }}>
+                I come from a close-knit family. My father,{' '}
+                <strong style={{ color: 'var(--text-primary)' }}>Abdul Alim Sachchu</strong> — a journalist and
+                Chairman of Daulatpur Press Club — and my mother,{' '}
+                <strong style={{ color: 'var(--text-primary)' }}>Mst. Shahina Akhtar</strong>, instilled in me
+                the values of discipline, curiosity, and impact.
               </p>
+
+              {/* Read More toggle */}
+              <motion.button
+                onClick={() => setExpanded(v => !v)}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '9px 18px',
+                  background: expanded ? 'rgba(108,99,255,0.15)' : 'rgba(108,99,255,0.08)',
+                  border: '1px solid rgba(108,99,255,0.3)',
+                  borderRadius: 'var(--radius-full)',
+                  color: 'var(--accent-primary)',
+                  fontSize: '0.83rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-body)',
+                  transition: 'all 0.2s ease',
+                  marginBottom: expanded ? '20px' : '0',
+                }}
+              >
+                {expanded ? '↑ Read Less' : '↓ Read More'}
+                <motion.span
+                  animate={{ rotate: expanded ? 180 : 0 }}
+                  transition={{ duration: 0.3 }}
+                  style={{ display: 'inline-block', fontSize: '0.75rem' }}
+                >
+                  ▾
+                </motion.span>
+              </motion.button>
+
+              {/* Expandable family section */}
+              <AnimatePresence initial={false}>
+                {expanded && (
+                  <motion.div
+                    key="family-section"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ overflow: 'hidden' }}
+                  >
+                    <div style={{
+                      paddingTop: '4px',
+                      borderTop: '1px solid var(--border-subtle)',
+                      marginTop: '4px',
+                    }}>
+                      <h4 style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.75rem',
+                        color: 'var(--accent-secondary)',
+                        letterSpacing: '0.1em',
+                        textTransform: 'uppercase',
+                        marginBottom: '14px',
+                        marginTop: '20px',
+                      }}>
+                        // Family Background
+                      </h4>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        <FamilyMember
+                          icon="👨"
+                          name="Abdul Alim Sachchu"
+                          relation="Father · Businessman & Journalist"
+                          note="Chairman, Daulatpur Press Club (D.P.C.)"
+                        />
+                        <FamilyMember
+                          icon="👩"
+                          name="Mst. Shahina Akhtar"
+                          relation="Mother · Housewife"
+                        />
+                        <FamilyMember
+                          icon="👧"
+                          name="Esrat Jahan Emi"
+                          relation="Elder Sister"
+                        />
+                        <FamilyMember
+                          icon="👦"
+                          name="Md Mutasaddik Limon"
+                          relation="Younger Brother"
+                        />
+                      </div>
+
+                      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, fontSize: '0.88rem', marginTop: '18px' }}>
+                        Growing up surrounded by a journalist father&apos;s stories and a supportive family shaped my
+                        perspective — I approach technology not just as a craft, but as a means of communication
+                        and positive change in society.
+                      </p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
 
             {/* Personal details grid */}

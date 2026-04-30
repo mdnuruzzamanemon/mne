@@ -5,68 +5,74 @@ import { motion, useInView, AnimatePresence } from 'framer-motion'
 
 const projects = [
   {
-    title: 'Real-Time Collaboration Platform',
-    description: 'A full-stack collaborative workspace with real-time document editing, presence indicators, comments, and role-based access control. Built for teams that need live collaboration without friction.',
-    tags: ['Next.js', 'Socket.io', 'PostgreSQL', 'Redis', 'TypeScript'],
+    title: 'Land Management System — Mongla',
+    description: 'Full-stack government project for Mongla Port Authority managing govt. land leases, auctions, flat allocations, and internal employee records. Handles the complete lifecycle of land and property management including application processing, approval workflows, and payment tracking.',
+    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'REST API'],
     color: '#6c63ff',
-    icon: '🤝',
-    category: 'Full-Stack',
-    highlights: ['WebSocket real-time sync', 'CRDT conflict resolution', 'JWT auth', 'Optimistic UI'],
+    icon: '🏛️',
+    category: 'Government',
+    highlights: ['Land lease & auction management', 'Flat allocation system', 'Employee records portal', 'Multi-role approval workflow'],
     status: 'Production',
+    client: 'Govt. of Bangladesh',
   },
   {
-    title: 'E-Commerce Microservices Backend',
-    description: 'Scalable microservices architecture for e-commerce with separate services for auth, products, orders, payments, and notifications. Achieved high availability with Docker and reverse proxy.',
-    tags: ['Node.js', 'Docker', 'PostgreSQL', 'RabbitMQ', 'Nginx'],
+    title: 'Outcome Based Education (OBE) Management System',
+    description: 'Comprehensive academic management platform built around the OBE framework. Enables institutions to define course outcomes, map learning objectives, track student performance, and generate accreditation-ready reports for regulatory compliance.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB', 'TypeScript'],
     color: '#00d4ff',
-    icon: '🛒',
-    category: 'Backend',
-    highlights: ['Microservices architecture', 'Event-driven messaging', 'Payment gateway', 'Auto-scaling'],
+    icon: '🎓',
+    category: 'EdTech',
+    highlights: ['Course outcome mapping', 'Student performance analytics', 'Accreditation report generation', 'Multi-institution support'],
     status: 'Production',
+    client: 'Universities & Colleges',
+  },
+  {
+    title: 'Biddarthi — EdTech Platform',
+    description: 'Modern e-learning platform tailored for Bangladeshi students. Features live classes, recorded content, quiz & assessment engine, progress tracking, certificate generation, and a subscription-based payment system. Built to bridge the education gap with technology.',
+    tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Stripe', 'AWS S3'],
+    color: '#a855f7',
+    icon: '📚',
+    category: 'EdTech',
+    highlights: ['Live & recorded classes', 'Quiz & assessment engine', 'Certificate generation', 'Subscription payments'],
+    status: 'Development',
+    client: 'Biddarthi',
+  },
+  {
+    title: 'Assets & Inventory Management System',
+    description: 'Enterprise-grade asset tracking and inventory control system for organizations managing physical resources. Includes asset lifecycle management, depreciation tracking, stock alerts, procurement workflows, and detailed audit reports.',
+    tags: ['React', 'Node.js', 'MySQL', 'Express', 'TypeScript'],
+    color: '#ff9f43',
+    icon: '📦',
+    category: 'Full-Stack',
+    highlights: ['Asset lifecycle tracking', 'Depreciation calculation', 'Low-stock alerts', 'Procurement & audit trails'],
+    status: 'Completed',
+    client: 'Enterprise',
+  },
+  {
+    title: 'Kormi — Worker Management System',
+    description: 'Cross-border workforce management platform connecting local and global employers with skilled workers. Handles job postings, worker verification, contract management, payroll processing, and compliance tracking across both local and international markets.',
+    tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
+    color: '#00ff88',
+    icon: '👷',
+    category: 'Full-Stack',
+    highlights: ['Local & global worker matching', 'Contract & payroll management', 'Worker verification system', 'Multi-currency support'],
+    status: 'Development',
+    client: 'Kormi Platform',
   },
   {
     title: 'Traffic Violation Detection System',
-    description: 'AI-powered traffic monitoring system using computer vision to detect and log vehicle violations. Includes a real-time dashboard, OCR license plate recognition, and automated reporting.',
+    description: 'AI-powered traffic monitoring system using computer vision to automatically detect and log vehicle violations. Features a real-time dashboard, OCR-based license plate recognition, violation capture pipeline, and automated reporting to backend authorities.',
     tags: ['Python', 'OpenCV', 'Node.js', 'React', 'MongoDB'],
     color: '#ff6b6b',
     icon: '🚦',
     category: 'AI/ML',
-    highlights: ['Computer vision', 'OCR extraction', 'Real-time alerts', 'Video processing'],
+    highlights: ['Computer vision detection', 'OCR license plate extraction', 'Real-time violation alerts', 'Video processing pipeline'],
     status: 'Development',
-  },
-  {
-    title: 'Job Marketplace Platform',
-    description: 'Full-featured job marketplace connecting employers and job seekers. Includes advanced filtering, application tracking, messaging, review system, and payment integration.',
-    tags: ['Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Stripe'],
-    color: '#ff9f43',
-    icon: '💼',
-    category: 'Full-Stack',
-    highlights: ['Role-based access', 'Payment processing', 'Search & filter', 'Review system'],
-    status: 'Completed',
-  },
-  {
-    title: 'News Portal & ePaper System',
-    description: 'Complete news management system with automated ePaper generation using Puppeteer, categorized news feed, admin dashboard, and subscription management.',
-    tags: ['Next.js', 'Node.js', 'Puppeteer', 'MongoDB', 'AWS S3'],
-    color: '#00ff88',
-    icon: '📰',
-    category: 'Full-Stack',
-    highlights: ['Auto ePaper generation', 'Content management', 'AWS storage', 'SEO optimized'],
-    status: 'Production',
-  },
-  {
-    title: 'Government Service Landing Page',
-    description: 'Professional, accessible government services portal with multi-language support, service directories, statistical dashboards, and citizen feedback system.',
-    tags: ['Next.js', 'TypeScript', 'CSS3', 'REST APIs'],
-    color: '#a855f7',
-    icon: '🏛️',
-    category: 'Frontend',
-    highlights: ['Accessibility (WCAG)', 'Bilingual support', 'Statistics dashboard', 'Service directory'],
-    status: 'Completed',
+    client: 'Traffic Authority',
   },
 ]
 
-const categories = ['All', 'Full-Stack', 'Backend', 'Frontend', 'AI/ML']
+const categories = ['All', 'Government', 'EdTech', 'Full-Stack', 'AI/ML']
 
 const statusColors: Record<string, string> = {
   Production: '#00ff88',
@@ -219,9 +225,23 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '10px', color: 'var(--text-primary)' }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-primary)' }}>
                   {project.title}
                 </h3>
+                {'client' in project && (
+                  <div style={{ marginBottom: '10px' }}>
+                    <span style={{
+                      fontSize: '0.72rem',
+                      fontFamily: 'var(--font-mono)',
+                      color: 'var(--text-muted)',
+                    }}>
+                      Client:{' '}
+                      <span style={{ color: project.color, fontWeight: 600 }}>
+                        {(project as typeof project & { client: string }).client}
+                      </span>
+                    </span>
+                  </div>
+                )}
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: 1.7, marginBottom: '16px' }}>
                   {project.description}
                 </p>
