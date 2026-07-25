@@ -26,11 +26,11 @@ function StatCard({ value, label, icon }: { value: string; label: string; icon: 
       }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLElement).style.borderColor = 'rgba(108,99,255,0.4)'
-        ;(e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-hover)'
+          ; (e.currentTarget as HTMLElement).style.boxShadow = 'var(--shadow-hover)'
       }}
       onMouseLeave={(e) => {
         (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-card)'
-        ;(e.currentTarget as HTMLElement).style.boxShadow = 'none'
+          ; (e.currentTarget as HTMLElement).style.boxShadow = 'none'
       }}
     >
       <div style={{ fontSize: '1.5rem', marginBottom: '8px' }}>{icon}</div>
