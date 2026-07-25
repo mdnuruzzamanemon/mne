@@ -81,6 +81,8 @@ export default function Gallery() {
           width: 100%;
           /* allow slides to overflow section visually for the film-strip feel */
           overflow: visible !important;
+          /* Controls ONLY the arrow icon size — button bg stays 48px */
+          --swiper-navigation-size: 12px;
         }
 
         .gallery-swiper .swiper-wrapper {
@@ -161,6 +163,11 @@ export default function Gallery() {
           transition: all 0.3s ease;
           top: 50%;
         }
+        .gallery-swiper .swiper-button-next svg,
+        .gallery-swiper .swiper-button-prev svg{
+          width: 30px;
+          height: 30px;
+        }
 
         .gallery-swiper .swiper-button-next:hover,
         .gallery-swiper .swiper-button-prev:hover {
@@ -171,8 +178,9 @@ export default function Gallery() {
 
         .gallery-swiper .swiper-button-next::after,
         .gallery-swiper .swiper-button-prev::after {
-          font-size: 15px;
+          font-size: 10px;
           font-weight: 800;
+          line-height: 1;
         }
 
         /* Pagination dots */
