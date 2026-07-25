@@ -70,29 +70,19 @@ export default function Navbar() {
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick('#home') }}
             whileHover={{ scale: 1.05 }}
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontWeight: 700,
-              fontSize: '1.1rem',
-              textDecoration: 'none',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-            }}
+            style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}
           >
-            <span style={{
-              background: 'var(--gradient-primary)',
-              borderRadius: '8px',
-              width: '36px',
-              height: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              color: 'white',
-            }}>E</span>
-            <span className="gradient-text">MNE</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo/logo.png"
+              alt="MNE Logo"
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '50%',
+                display: 'block',
+              }}
+            />
           </motion.a>
 
           {/* Desktop Nav */}
