@@ -22,7 +22,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
-      
+
       // Update active section
       const sections = navLinks.map(l => l.href.replace('#', ''))
       for (const section of sections.reverse()) {
@@ -91,8 +91,8 @@ export default function Navbar() {
               fontSize: '0.9rem',
               fontWeight: 800,
               color: 'white',
-            }}>N</span>
-            <span className="gradient-text">NZE</span>
+            }}>E</span>
+            <span className="gradient-text">MNE</span>
           </motion.a>
 
           {/* Desktop Nav */}
@@ -122,25 +122,49 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* CTA */}
-          <motion.a
-            href="#contact"
-            onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
-            whileHover={{ scale: 1.05, y: -1 }}
-            style={{
-              padding: '10px 22px',
-              background: 'var(--gradient-primary)',
-              borderRadius: 'var(--radius-full)',
-              fontWeight: 600,
-              fontSize: '0.85rem',
-              color: 'white',
-              textDecoration: 'none',
-              boxShadow: '0 4px 20px rgba(108,99,255,0.3)',
-            }}
-            className="desktop-nav"
-          >
-            Let&apos;s Talk
-          </motion.a>
+          {/* Resume + CTA */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="desktop-nav">
+            <motion.a
+              href="/resume/Md_Nuruzzaman_Emon_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.05, y: -1 }}
+              style={{
+                padding: '9px 20px',
+                background: 'transparent',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                color: 'var(--text-primary)',
+                textDecoration: 'none',
+                border: '1px solid rgba(108,99,255,0.45)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              Resume
+            </motion.a>
+            <motion.a
+              href="#contact"
+              onClick={(e) => { e.preventDefault(); handleNavClick('#contact') }}
+              whileHover={{ scale: 1.05, y: -1 }}
+              style={{
+                padding: '10px 22px',
+                background: 'var(--gradient-primary)',
+                borderRadius: 'var(--radius-full)',
+                fontWeight: 600,
+                fontSize: '0.85rem',
+                color: 'white',
+                textDecoration: 'none',
+                boxShadow: '0 4px 20px rgba(108,99,255,0.3)',
+              }}
+            >
+              Let&apos;s Talk
+            </motion.a>
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -203,12 +227,35 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            {/* Resume link in mobile menu */}
+            <a
+              href="/resume/Md_Nuruzzaman_Emon_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: '12px 16px',
+                borderRadius: 'var(--radius-md)',
+                fontWeight: 600,
+                fontSize: '0.95rem',
+                textDecoration: 'none',
+                color: 'var(--accent-primary)',
+                background: 'rgba(108,99,255,0.08)',
+                border: '1px solid rgba(108,99,255,0.2)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                marginTop: '4px',
+              }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              Download Resume
+            </a>
           </motion.div>
         )}
       </AnimatePresence>
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 1100px) {
           .desktop-nav { display: none !important; }
           .mobile-menu-btn { display: flex !important; }
         }
